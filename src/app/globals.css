@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-thai), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: #eef3f2;
+  color: #0f172a;
+  font-family: var(--font-sans);
+}
+
+@utility card {
+  @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-teal-700 text-white hover:bg-teal-800;
+}
+@utility btn-secondary {
+  @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
+}
+@utility input {
+  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20;
+}
+@utility label {
+  @apply mb-1 block text-sm font-medium text-slate-700;
+}
+@utility badge {
+  @apply inline-flex items-center whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset;
+}
+
+/* ตารางข้อมูลในการ์ด: เส้นแบ่งชัด หัวตารางเข้ม สลับสีแถว (ไม่รวมตารางรายงานพิมพ์ .report ที่มีสไตล์ของตัวเอง) */
+@layer components {
+  .card table:not(.report table) {
+    border-collapse: collapse;
+  }
+  .card table:not(.report table) > thead th {
+    background: #e6efed;
+    color: #1e3a37;
+    font-weight: 600;
+    border-bottom: 2px solid #cbd5e1;
+  }
+  .card table:not(.report table) :is(th, td) {
+    border-bottom: 1px solid #dfe5eb;
+  }
+  .card table:not(.report table) :is(th, td) + :is(th, td) {
+    border-left: 1px solid #e6ebf0;
+  }
+  .card table:not(.report table) > tbody > tr:nth-child(even) {
+    background: #f3f6f8;
+  }
+  .card table:not(.report table) > tbody > tr:hover {
+    background: #e3f5f1;
+  }
+  .card table:not(.report table) > tbody > tr:last-child > td {
+    border-bottom: 0;
+  }
+  .card table:not(.report table) > tfoot td {
+    background: #f1f5f9;
+    font-weight: 600;
+    border-top: 2px solid #cbd5e1;
+  }
+}
+
+/* แถบเมนูด้านข้าง: เลื่อนได้แต่ซ่อน scrollbar ให้ดูสะอาด */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.2) transparent;
+}

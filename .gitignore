@@ -1,0 +1,58 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# ข้อมูลจริงจาก DURABLE.MDB (มีชื่อบุคคล) - ห้ามขึ้น GitHub
+/data/
+/supabase/seed.sql
+*.mdb
+*.MDB
+.env*
+!.env.example
+
+# migration ที่มีข้อมูลผู้ขายจริง (ชื่อ ที่อยู่ เบอร์โทร เลขผู้เสียภาษี บางรายเป็นเลขบัตรประชาชน) รันบน cloud แล้ว
+/supabase/migrations/20261214001200_vendors_from_remark.sql
+
+# โฟลเดอร์ build ที่ใช้ตรวจ (NEXT_DIST_DIR=.next-check)
+/.next-check/
+
+# Supabase CLI cache
+/supabase/.temp/
