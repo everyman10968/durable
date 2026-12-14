@@ -1,6 +1,6 @@
 # ระบบจัดการครุภัณฑ์ โรงพยาบาลค้อวัง
 
-Next.js 16 + Supabase (PostgreSQL, cloud) · deploy บน Vercel (ภายหลัง)
+Next.js 16 + Supabase (PostgreSQL, cloud) · ใช้งานจริงที่ https://durable-7wxh.vercel.app
 
 ย้ายข้อมูลมาจากระบบเดิม `DURABLE.MDB` (Microsoft Access) ออกแบบตาม
 ระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. 2560 หมวด 9 การบริหารพัสดุ
@@ -111,6 +111,14 @@ scripts/                   ดึง/แปลง/นำเข้าข้อม
 npx tsc --noEmit; npx eslint src; npm run build
 ```
 
+## Deploy (Vercel)
+
+- โปรเจกต์ Vercel เชื่อมกับ GitHub `everyman10968/durable` branch `main`: ทุกครั้งที่ `git push` Vercel build และ deploy ใหม่เอง
+- Environment Variables ที่ตั้งใน Vercel: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (ค่าเดียวกับ `.env.local`) ห้ามใส่ service_role/secret key
+- Supabase → Authentication → URL Configuration → **Redirect URLs** ต้องมี `https://durable-7wxh.vercel.app/**` (ลิงก์ยืนยันอีเมลตอนสมัคร)
+  ห้ามเปลี่ยน **Site URL** เพราะโปรเจกต์ `kwh-data-hub` ใช้ร่วมกับระบบอื่น
+- migration ยังรันเองใน Supabase SQL Editor เหมือนเดิม (Vercel ไม่ได้รัน migration)
+
 ## ข้อมูลจริงไม่ขึ้น GitHub
 
 `data/`, `supabase/seed.sql`, `*.mdb` และ `.env*` อยู่ใน `.gitignore` เพราะมีชื่อเจ้าหน้าที่และข้อมูลภายใน
@@ -121,4 +129,5 @@ npx tsc --noEmit; npx eslint src; npm run build
 2. ✅ ตั้งค่าข้อมูลหลัก/หน่วยงาน/ผู้ใช้, ซ่อมบำรุง, ยืม-คืน, โอนย้าย, ตรวจสอบประจำปี, จำหน่าย, รายงาน 10 แบบ, เมนูตรวจสอบข้อมูล (Audit)
 3. ✅ ปรับ UI: เมนูแบ่งกลุ่มพร้อมไอคอน, เมนูบนมือถือ, ตารางสลับสีแถว, ช่องเลือกผู้ขายแบบพิมพ์ค้นหา (`src/components/search-select.tsx`)
 4. ✅ ขึ้น GitHub (https://github.com/everyman10968/durable)
-5. ⏳ Vercel, ป้าย QR Code, ตรวจวันครบกำหนดคืนตอนยืม
+5. ✅ Vercel (https://durable-7wxh.vercel.app) deploy อัตโนมัติเมื่อ push
+6. ⏳ ป้าย QR Code, ตรวจวันครบกำหนดคืนตอนยืม
